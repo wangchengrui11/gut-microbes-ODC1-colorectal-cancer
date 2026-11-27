@@ -1,0 +1,249 @@
+---
+title: "Figure 5"
+output:
+  html_document:
+    toc: true
+---
+
+
+## Initial release status
+
+The final SHAP model and per-sample SHAP values require confirmation. The supplied historical SHAP workflow and manuscript describe different models.
+
+The `source_data` folder contains collected result tables and supporting inputs. The analysis chunks retain the supplied scientific workflow and require the upstream inputs listed in the repository README. End-to-end execution has not been validated for this release.
+
+~~~{r setup}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+set.seed(123)
+library(Biobase)
+library(limma)
+library(dplyr)
+library(tidyr)
+library(glmnet)
+library(pROC)
+library(ComplexHeatmap)
+library(circlize)
+library(fastshap)
+library(ggplot2)
+source("refer.ML.R")
+dir.create("../fig5/results", recursive = TRUE, showWarnings = FALSE)
+candidate_genes <- readLines("../fig4/results/candidate_8_genes.txt")
+~~~
+
+~~~{r prepare-data}
+infer_group <- function(pheno) {
+  text <- apply(pheno, 1, paste, collapse = " ")
+  factor(
+    ifelse(
+      grepl("normal|control|adjacent|paracancer|non[- ]?tumou?r", text, ignore.case = TRUE),
+      "Control",
+      ifelse(grepl("crc|colorectal|colon cancer|tumou?r|carcinoma", text, ignore.case = TRUE),
+             "Tumor", NA_character_)
+    ),
+    levels = c("Control", "Tumor")
+  )
+}
+
+prepare_validation <- function(gse_id) {
+  eset <- readRDS(file.path("../fig2/input_data", paste0(gse_id, "_ExpressionSet.rds")))
+  expression <- exprs(eset)
+  annotation <- fData(eset)
+  symbol_column <- grep("gene.?symbol|symbol", colnames(annotation),
+                        ignore.case = TRUE, value = TRUE)[1]
+  symbols <- trimws(sub("///.*$|//.*$|;.*$|,.*$", "",
+                         as.character(annotation[[symbol_column]])))
+  keep <- !is.na(symbols) & nzchar(symbols)
+  expression <- expression[keep, , drop = FALSE]
+  if (as.numeric(quantile(expression, 0.99, na.rm = TRUE)) > 100) {
+    expression[expression <= 0] <- NA
+    expression <- log2(expression)
+  }
+  expression <- normalizeBetweenArrays(avereps(expression, ID = symbols[keep]))
+  group <- infer_group(pData(eset))
+  keep_samples <- !is.na(group)
+  expression <- expression[intersect(candidate_genes, rownames(expression)),
+                           keep_samples, drop = FALSE]
+  list(expression = expression, group = droplevels(group[keep_samples]))
+}
+
+training_expression <- as.matrix(read.delim(
+  "../fig2/results/merge_ComBat.tsv",
+  row.names = 1,
+  check.names = FALSE
+))
+training_info <- read.csv("../fig2/results/sample_information.csv")
+training_expression <- training_expression[
+  intersect(candidate_genes, rownames(training_expression)), , drop = FALSE
+]
+
+validation_ids <- c("GSE39582", "GSE41328", "GSE44076")
+validation <- setNames(lapply(validation_ids, prepare_validation), validation_ids)
+common_genes <- Reduce(
+  intersect,
+  c(list(rownames(training_expression)), lapply(validation, function(x) rownames(x$expression)))
+)
+
+Train_expr <- t(training_expression[common_genes, , drop = FALSE])
+Train_class <- data.frame(
+  Type = factor(training_info$group, levels = c("Control", "Tumor")),
+  row.names = training_info$sample
+)
+Test_expr <- do.call(rbind, lapply(validation, function(x) t(x$expression[common_genes, , drop = FALSE])))
+Test_class <- do.call(rbind, lapply(names(validation), function(id) {
+  x <- validation[[id]]
+  data.frame(
+    Cohort = id,
+    Type = factor(x$group, levels = c("Control", "Tumor")),
+    row.names = colnames(x$expression)
+  )
+}))
+
+Train_set <- scaleData(Train_expr, centerFlags = TRUE, scaleFlags = TRUE)
+Test_set <- scaleData(
+  Test_expr,
+  cohort = Test_class$Cohort,
+  centerFlags = TRUE,
+  scaleFlags = TRUE
+)
+~~~
+
+~~~{r train-113-models}
+method_table <- read.delim("refer.methodLists.txt", check.names = FALSE)
+methods <- gsub("-| ", "", method_table$Model)
+classVar <- "Type"
+min_selected_var <- 5
+pre_methods <- unique(unlist(lapply(strsplit(methods, "\\+"), function(x) rev(x)[-1])))
+
+pre_variables <- list()
+for (method in pre_methods) {
+  pre_variables[[method]] <- RunML(
+    method = method,
+    Train_set = Train_set,
+    Train_label = Train_class,
+    mode = "Variable",
+    classVar = classVar
+  )
+}
+pre_variables[["simple"]] <- colnames(Train_set)
+
+models <- list()
+for (method_name in methods) {
+  method <- strsplit(method_name, "\\+")[[1]]
+  if (length(method) == 1) method <- c("simple", method)
+  variables <- pre_variables[[method[1]]]
+  fit <- RunML(
+    method = method[2],
+    Train_set = Train_set[, variables, drop = FALSE],
+    Train_label = Train_class,
+    mode = "Model",
+    classVar = classVar
+  )
+  if (length(ExtractVar(fit)) > min_selected_var) models[[method_name]] <- fit
+}
+saveRDS(models, "../fig5/results/ML_models.rds")
+~~~
+
+~~~{r evaluate-models}
+auc_list <- lapply(models, function(fit) {
+  RunEval(
+    fit = fit,
+    Test_set = Test_set,
+    Test_label = Test_class,
+    Train_set = Train_set,
+    Train_label = Train_class,
+    Train_name = "Train",
+    cohortVar = "Cohort",
+    classVar = classVar
+  )
+})
+auc_matrix <- do.call(rbind, auc_list)
+mean_auc <- rowMeans(auc_matrix, na.rm = TRUE)
+order_index <- order(mean_auc, decreasing = TRUE)
+auc_matrix <- auc_matrix[order_index, , drop = FALSE]
+mean_auc <- mean_auc[order_index]
+write.csv(cbind(Method = rownames(auc_matrix), auc_matrix, Mean = mean_auc),
+          "../fig5/results/model_AUC_matrix.csv", row.names = FALSE)
+
+best_method <- rownames(auc_matrix)[1]
+best_model <- models[[best_method]]
+best_scores <- CalPredictScore(
+  fit = best_model,
+  new_data = rbind.data.frame(Train_set, Test_set)
+)
+score_table <- data.frame(
+  sample = rownames(rbind.data.frame(Train_set, Test_set)),
+  score = as.numeric(best_scores),
+  cohort = c(rep("Train", nrow(Train_set)), Test_class$Cohort),
+  type = c(as.character(Train_class$Type), as.character(Test_class$Type))
+)
+write.csv(score_table, "../fig5/results/best_model_scores.csv", row.names = FALSE)
+~~~
+
+~~~{r shap}
+x <- as.data.frame(Train_set)
+prediction_wrapper <- function(object, newdata) {
+  as.numeric(CalPredictScore(object, as.data.frame(newdata)))
+}
+shap_values <- fastshap::explain(
+  object = best_model,
+  X = x,
+  pred_wrapper = prediction_wrapper,
+  nsim = 200,
+  adjust = TRUE
+)
+shap_long <- as.data.frame(shap_values) |>
+  mutate(sample = rownames(x)) |>
+  pivot_longer(-sample, names_to = "gene", values_to = "shap") |>
+  left_join(
+    as.data.frame(x) |>
+      mutate(sample = rownames(x)) |>
+      pivot_longer(-sample, names_to = "gene", values_to = "expression"),
+    by = c("sample", "gene")
+  )
+shap_importance <- shap_long |>
+  group_by(gene) |>
+  summarise(mean_abs_shap = mean(abs(shap)), .groups = "drop") |>
+  arrange(desc(mean_abs_shap))
+write.csv(shap_long, "../fig5/results/SHAP_values.csv", row.names = FALSE)
+write.csv(shap_importance, "../fig5/results/SHAP_importance.csv", row.names = FALSE)
+~~~
+
+~~~{r figure-panels}
+p_auc <- data.frame(
+  cohort = colnames(auc_matrix),
+  AUC = as.numeric(auc_matrix[1, ])
+) |>
+  ggplot(aes(cohort, AUC)) +
+  geom_col(fill = "steelblue", color = "black") +
+  geom_text(aes(label = sprintf("%.3f", AUC)), vjust = -0.4) +
+  coord_cartesian(ylim = c(0, 1.05)) +
+  theme_classic() +
+  labs(x = NULL, y = "AUC", title = best_method)
+
+p_shap_bee <- ggplot(
+  shap_long,
+  aes(shap, reorder(gene, abs(shap), FUN = mean), color = expression)
+) +
+  geom_jitter(height = 0.18, width = 0, size = 1.2) +
+  scale_color_viridis_c() +
+  theme_classic() +
+  labs(x = "SHAP value", y = NULL, color = "Expression")
+
+p_shap_bar <- ggplot(shap_importance, aes(mean_abs_shap, reorder(gene, mean_abs_shap))) +
+  geom_col(fill = "orange") +
+  theme_classic() +
+  labs(x = "mean(|SHAP value|)", y = NULL)
+
+pdf("../fig5/results/fig5_panels.pdf", width = 11, height = 8.5)
+draw(Heatmap(
+  auc_matrix,
+  name = "AUC",
+  col = colorRamp2(c(0.8, 0.9, 1), c("#5B8DB8", "white", "#D95F4E")),
+  cluster_rows = FALSE,
+  cluster_columns = FALSE
+))
+print(p_auc)
+print(p_shap_bee)
+print(p_shap_bar)
+dev.off()
+~~~

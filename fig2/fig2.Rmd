@@ -1,0 +1,221 @@
+---
+title: "Figure 2"
+output:
+  html_document:
+    toc: true
+---
+
+
+## Initial release status
+
+The final CIBERSORT sample selection and Figure 2D sample set require confirmation. Prepared ExpressionSet inputs are required for the analysis workflow.
+
+The `source_data` folder contains collected result tables and supporting inputs. The analysis chunks retain the supplied scientific workflow and require the upstream inputs listed in the repository README. End-to-end execution has not been validated for this release.
+
+~~~{r setup}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+options(stringsAsFactors = FALSE)
+set.seed(2025)
+library(Biobase)
+library(limma)
+library(sva)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(pheatmap)
+library(WGCNA)
+source("CIBERSORT.R")
+allowWGCNAThreads()
+dir.create("../fig2/results", recursive = TRUE, showWarnings = FALSE)
+~~~
+
+~~~{r functions}
+infer_group <- function(pheno) {
+  text <- apply(pheno, 1, paste, collapse = " ")
+  group <- ifelse(
+    grepl("normal|control|adjacent|paracancer|non[- ]?tumou?r", text, ignore.case = TRUE),
+    "Control",
+    ifelse(grepl("crc|colorectal|colon cancer|tumou?r|carcinoma", text, ignore.case = TRUE),
+           "Tumor", NA_character_)
+  )
+  factor(group, levels = c("Control", "Tumor"))
+}
+
+prepare_eset <- function(gse_id) {
+  eset <- readRDS(file.path("../fig2/input_data", paste0(gse_id, "_ExpressionSet.rds")))
+  expression <- exprs(eset)
+  annotation <- fData(eset)
+  symbol_column <- grep("gene.?symbol|symbol", colnames(annotation),
+                        ignore.case = TRUE, value = TRUE)[1]
+  if (is.na(symbol_column)) stop("Gene symbol annotation is unavailable for ", gse_id)
+  symbols <- as.character(annotation[[symbol_column]])
+  symbols <- trimws(sub("///.*$|//.*$|;.*$|,.*$", "", symbols))
+  keep <- !is.na(symbols) & nzchar(symbols)
+  expression <- expression[keep, , drop = FALSE]
+  symbols <- symbols[keep]
+  if (as.numeric(quantile(expression, 0.99, na.rm = TRUE)) > 100) {
+    expression[expression <= 0] <- NA
+    expression <- log2(expression)
+  }
+  expression <- avereps(expression, ID = symbols)
+  expression <- normalizeBetweenArrays(expression)
+  group <- infer_group(pData(eset))
+  keep_samples <- !is.na(group)
+  list(
+    expression = expression[, keep_samples, drop = FALSE],
+    group = droplevels(group[keep_samples]),
+    pheno = pData(eset)[keep_samples, , drop = FALSE]
+  )
+}
+~~~
+
+~~~{r merge-training-data}
+gse74602 <- prepare_eset("GSE74602")
+gse142279 <- prepare_eset("GSE142279")
+common_genes <- intersect(rownames(gse74602$expression), rownames(gse142279$expression))
+expression_pre <- cbind(
+  gse74602$expression[common_genes, ],
+  gse142279$expression[common_genes, ]
+)
+group <- factor(
+  c(as.character(gse74602$group), as.character(gse142279$group)),
+  levels = c("Control", "Tumor")
+)
+batch <- factor(c(
+  rep("GSE74602", ncol(gse74602$expression)),
+  rep("GSE142279", ncol(gse142279$expression))
+))
+model <- model.matrix(~ group)
+expression_combat <- ComBat(
+  dat = expression_pre, batch = batch, mod = model,
+  par.prior = TRUE, prior.plots = FALSE
+)
+write.table(expression_pre, "../fig2/results/merge_preComBat.tsv",
+            sep = "\t", quote = FALSE, col.names = NA)
+write.table(expression_combat, "../fig2/results/merge_ComBat.tsv",
+            sep = "\t", quote = FALSE, col.names = NA)
+write.csv(data.frame(sample = colnames(expression_combat), group, batch),
+          "../fig2/results/sample_information.csv", row.names = FALSE)
+~~~
+
+~~~{r pca}
+pca_before <- prcomp(t(expression_pre), scale. = TRUE)
+pca_after <- prcomp(t(expression_combat), scale. = TRUE)
+pca_table <- bind_rows(
+  data.frame(pca_before$x[, 1:2], sample = colnames(expression_pre),
+             group, batch, stage = "Before batch correction"),
+  data.frame(pca_after$x[, 1:2], sample = colnames(expression_combat),
+             group, batch, stage = "After batch correction")
+)
+p_pca <- ggplot(pca_table, aes(PC1, PC2, color = batch, shape = group)) +
+  geom_point(size = 2) +
+  stat_ellipse(aes(group = batch), linewidth = 0.5) +
+  facet_wrap(~ stage, scales = "free") +
+  theme_classic()
+~~~
+
+~~~{r limma}
+design <- model.matrix(~ 0 + group)
+colnames(design) <- levels(group)
+fit <- lmFit(expression_combat, design)
+fit <- contrasts.fit(fit, makeContrasts(Tumor - Control, levels = design))
+fit <- eBayes(fit)
+bulk_deg <- topTable(fit, number = Inf, adjust.method = "BH", sort.by = "P")
+bulk_deg$gene <- rownames(bulk_deg)
+bulk_deg$significance <- case_when(
+  bulk_deg$adj.P.Val < 0.05 & bulk_deg$logFC > 0.585 ~ "Up",
+  bulk_deg$adj.P.Val < 0.05 & bulk_deg$logFC < -0.585 ~ "Down",
+  TRUE ~ "Not significant"
+)
+write.csv(bulk_deg, "../fig2/results/bulk_DEG.csv", row.names = FALSE)
+p_volcano <- ggplot(
+  bulk_deg,
+  aes(logFC, -log10(pmax(adj.P.Val, 1e-300)), color = significance)
+) +
+  geom_point(size = 0.7, alpha = 0.7) +
+  scale_color_manual(values = c("Down" = "#4C78A8", "Not significant" = "grey80", "Up" = "#F2A93B")) +
+  geom_vline(xintercept = c(-0.585, 0.585), linetype = 2) +
+  geom_hline(yintercept = -log10(0.05), linetype = 2) +
+  theme_classic()
+~~~
+
+~~~{r cibersort}
+mixture_file <- tempfile(fileext = ".tsv")
+mixture <- data.frame(rownames(expression_combat), expression_combat, check.names = FALSE)
+colnames(mixture)[1] <- "Gene symbol"
+write.table(mixture, mixture_file, sep = "\t", quote = FALSE, row.names = FALSE)
+cibersort <- CIBERSORT(
+  "source_data/LM22_ref.txt",
+  mixture_file,
+  perm = 1000,
+  QN = TRUE
+)
+write.csv(cibersort, "../fig2/results/CIBERSORT_results.csv")
+immune <- cibersort[, seq_len(22), drop = FALSE]
+immune <- immune[intersect(rownames(immune), colnames(expression_combat)), , drop = FALSE]
+immune_group <- data.frame(
+  sample = rownames(immune),
+  group = group[match(rownames(immune), colnames(expression_combat))]
+)
+immune_long <- cbind(immune_group, immune) |>
+  tidyr::pivot_longer(-c(sample, group), names_to = "cell_type", values_to = "fraction")
+p_immune <- ggplot(immune_long, aes(cell_type, fraction, fill = group)) +
+  geom_boxplot(outlier.size = 0.4, position = position_dodge(width = 0.8)) +
+  coord_flip() +
+  theme_classic() +
+  labs(x = NULL, y = "Fraction")
+~~~
+
+~~~{r wgcna}
+expression_wgcna <- expression_combat[, rownames(immune), drop = FALSE]
+datExpr <- t(expression_wgcna[apply(expression_wgcna, 1, sd) > 0.5, ])
+sample_tree <- hclust(dist(datExpr), method = "average")
+cluster <- cutreeStatic(sample_tree, cutHeight = 20000, minSize = 10)
+keep_samples <- cluster == 1
+datExpr <- datExpr[keep_samples, ]
+immune_wgcna <- immune[rownames(datExpr), , drop = FALSE]
+powers <- 1:20
+sft <- pickSoftThreshold(datExpr, powerVector = powers, verbose = 5)
+power <- if (any(sft$fitIndices$SFT.R.sq >= 0.90)) {
+  sft$fitIndices$Power[which(sft$fitIndices$SFT.R.sq >= 0.90)[1]]
+} else {
+  sft$fitIndices$Power[which.max(sft$fitIndices$SFT.R.sq)]
+}
+adjacency_matrix <- adjacency(datExpr, power = power)
+tom <- TOMsimilarity(adjacency_matrix)
+gene_tree <- hclust(as.dist(1 - tom), method = "average")
+dynamic_modules <- cutreeDynamic(
+  dendro = gene_tree, distM = 1 - tom, deepSplit = 2,
+  pamRespectsDendro = FALSE, minClusterSize = 50
+)
+dynamic_colors <- labels2colors(dynamic_modules)
+merged <- mergeCloseModules(datExpr, dynamic_colors, cutHeight = 0.3, verbose = 3)
+module_colors <- merged$colors
+module_eigengenes <- merged$newMEs
+module_trait_cor <- cor(module_eigengenes, immune_wgcna, use = "p")
+module_trait_p <- corPvalueStudent(module_trait_cor, nrow(datExpr))
+module_table <- data.frame(gene = colnames(datExpr), module = module_colors)
+write.csv(module_table, "../fig2/results/WGCNA_modules.csv", row.names = FALSE)
+write.csv(module_trait_cor, "../fig2/results/WGCNA_module_trait_cor.csv")
+write.csv(module_trait_p, "../fig2/results/WGCNA_module_trait_p.csv")
+cd8_column <- grep("CD8", colnames(module_trait_cor), value = TRUE)[1]
+cd8_module <- rownames(module_trait_cor)[which.min(module_trait_cor[, cd8_column])]
+cd8_color <- sub("^ME", "", cd8_module)
+cd8_genes <- module_table$gene[module_table$module == cd8_color]
+writeLines(cd8_genes, "../fig2/results/CD8_WGCNA_module_genes.txt")
+~~~
+
+~~~{r figure-panels}
+pdf("../fig2/results/fig2_panels.pdf", width = 12, height = 8)
+print(p_pca)
+print(p_volcano)
+print(p_immune)
+pheatmap(cor(immune, method = "pearson"), border_color = NA)
+plotDendroAndColors(gene_tree, module_colors, "Merged modules",
+                    dendroLabels = FALSE, hang = 0.03)
+pheatmap(module_trait_cor, display_numbers = matrix(
+  sprintf("%.2f\n(%.1g)", module_trait_cor, module_trait_p),
+  nrow = nrow(module_trait_cor)
+), border_color = NA)
+dev.off()
+~~~
