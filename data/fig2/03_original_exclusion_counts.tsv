@@ -1,0 +1,7 @@
+scope	group	total	retained	excluded	excluded_fraction
+Overall	Normal	50	38	12	0.24
+Overall	Tumor	50	29	21	0.42
+GSE142279	Normal	20	14	6	0.3
+GSE142279	Tumor	20	13	7	0.35
+GSE74602	Normal	30	24	6	0.2
+GSE74602	Tumor	30	16	14	0.466666666666667
