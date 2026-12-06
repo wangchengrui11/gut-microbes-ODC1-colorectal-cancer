@@ -1,0 +1,162 @@
+---
+title: "Figure 1"
+output:
+  html_document:
+    toc: true
+---
+
+
+## Initial release status
+
+Final cell annotations, UMAP coordinates, the CD8 DEG filtering version, and the Figure 1C/D/E plotting workflow require confirmation.
+
+The `data/fig1/` folder contains the available result tables and supporting inputs for this figure. Additional upstream inputs are required for some steps. End-to-end execution has not been validated for this release.
+
+~~~{r setup}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+set.seed(2025)
+library(Seurat)
+library(harmony)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(patchwork)
+library(CellChat)
+dir.create("../../results/fig1", recursive = TRUE, showWarnings = FALSE)
+sample_table <- read.delim("../../data/fig1/GSE161277_samples.tsv")
+~~~
+
+~~~{r seurat-qc}
+objects <- lapply(seq_len(nrow(sample_table)), function(i) {
+  sample_dir <- file.path("../../data/fig1/input_data/GSE161277_10x", sample_table$sample[i])
+  counts <- Read10X(sample_dir)
+  object <- CreateSeuratObject(counts, project = sample_table$sample[i], min.cells = 3, min.features = 100)
+  object$sample <- sample_table$sample[i]
+  object$group <- sample_table$group[i]
+  object[["percent.mt"]] <- PercentageFeatureSet(object, pattern = "^MT-")
+  subset(object, subset = percent.mt < 15)
+})
+crc <- merge(objects[[1]], y = objects[-1], add.cell.ids = sample_table$sample)
+crc <- NormalizeData(crc, normalization.method = "LogNormalize", scale.factor = 10000)
+crc <- FindVariableFeatures(crc, selection.method = "vst", nfeatures = 1500)
+crc <- ScaleData(crc, features = VariableFeatures(crc))
+crc <- RunPCA(crc, features = VariableFeatures(crc), npcs = 20)
+crc <- RunHarmony(crc, group.by.vars = "sample", reduction = "pca")
+crc <- FindNeighbors(crc, reduction = "harmony", dims = 1:20)
+crc <- FindClusters(crc, resolution = 0.6)
+crc <- RunUMAP(crc, reduction = "harmony", dims = 1:20)
+crc <- RunTSNE(crc, reduction = "harmony", dims = 1:20)
+~~~
+
+~~~{r annotation}
+marker_sets <- list(
+  "Epithelial cells" = c("EPCAM", "KRT8", "KRT18", "KRT19", "CEACAM5"),
+  "CD4 T cells" = c("IL7R", "CCR7", "TCF7", "LTB", "CD3D"),
+  "CD8 T cells" = c("CD8A", "CD8B", "CCL5", "GZMB", "NKG7"),
+  "B cells" = c("MS4A1", "CD79A", "CD79B", "CD19", "BANK1"),
+  "Plasma cells" = c("MZB1", "JCHAIN", "IGKC", "IGHG1", "XBP1"),
+  "Monocytes" = c("CD14", "FCN1", "LYZ", "S100A8", "S100A9"),
+  "Fibroblasts" = c("COL1A1", "COL1A2", "DCN", "LUM", "COL3A1"),
+  "Endothelial cells" = c("VWF", "PECAM1", "CLDN5", "KDR", "CD34"),
+  "Mast cells" = c("KIT", "TPSAB1", "TPSB2", "CPA3", "HDC")
+)
+marker_sets <- lapply(marker_sets, intersect, rownames(crc))
+crc <- AddModuleScore(crc, features = marker_sets, name = "lineage_")
+score_columns <- paste0("lineage_", seq_along(marker_sets))
+cluster_scores <- crc@meta.data |>
+  dplyr::select(seurat_clusters, dplyr::all_of(score_columns)) |>
+  dplyr::group_by(seurat_clusters) |>
+  dplyr::summarise(dplyr::across(dplyr::all_of(score_columns), mean), .groups = "drop")
+cluster_scores$cell_type <- names(marker_sets)[
+  max.col(as.matrix(cluster_scores[, score_columns]), ties.method = "first")
+]
+annotation <- setNames(cluster_scores$cell_type, cluster_scores$seurat_clusters)
+crc$cell_type <- unname(annotation[as.character(crc$seurat_clusters)])
+crc$cell_type <- factor(crc$cell_type, levels = names(marker_sets))
+Idents(crc) <- "cell_type"
+markers <- FindAllMarkers(crc, only.pos = FALSE, min.pct = 0.25, logfc.threshold = 0.585)
+write.csv(markers, "../../results/fig1/all_cluster_markers.csv", row.names = FALSE)
+~~~
+
+~~~{r cd8-differential-expression}
+cd8 <- subset(crc, subset = cell_type == "CD8 T cells")
+Idents(cd8) <- "group"
+cd8_deg <- FindMarkers(cd8, ident.1 = "Tumor", ident.2 = "Control", logfc.threshold = 0, min.pct = 0.1)
+cd8_deg$gene <- rownames(cd8_deg)
+cd8_deg <- cd8_deg |>
+  dplyr::filter(
+    !grepl("^MT-", gene),
+    !grepl("^IG[HKL]", gene),
+    !grepl("^(MS4A1|CD79A|CD79B|JCHAIN|MZB1)$", gene)
+  ) |>
+  dplyr::mutate(
+    significance = dplyr::case_when(
+      p_val_adj < 0.05 & avg_log2FC > 0.585 ~ "Up",
+      p_val_adj < 0.05 & avg_log2FC < -0.585 ~ "Down",
+      TRUE ~ "Not significant"
+    )
+  )
+write.csv(cd8_deg, "../../results/fig1/CD8_Tumor_vs_Control_DEG.csv", row.names = FALSE)
+~~~
+
+~~~{r cell-composition}
+composition <- crc@meta.data |>
+  dplyr::count(sample, group, cell_type, name = "n") |>
+  dplyr::group_by(sample) |>
+  dplyr::mutate(fraction = n / sum(n)) |>
+  dplyr::ungroup()
+write.csv(composition, "../../results/fig1/cell_type_composition.csv", row.names = FALSE)
+~~~
+
+~~~{r cellchat}
+run_cellchat <- function(seurat_object) {
+  expression <- GetAssayData(seurat_object, assay = "RNA", slot = "data")
+  metadata <- seurat_object@meta.data[, "cell_type", drop = FALSE]
+  chat <- createCellChat(object = expression, meta = metadata, group.by = "cell_type")
+  chat@DB <- subsetDB(CellChatDB.human, search = "Secreted Signaling")
+  chat <- subsetData(chat)
+  chat <- identifyOverExpressedGenes(chat)
+  chat <- identifyOverExpressedInteractions(chat)
+  chat <- projectData(chat, PPI.human)
+  chat <- computeCommunProb(chat, raw.use = FALSE)
+  chat <- filterCommunication(chat, min.cells = 10)
+  chat <- computeCommunProbPathway(chat)
+  aggregateNet(chat)
+}
+cellchat_control <- run_cellchat(subset(crc, subset = group == "Control"))
+cellchat_tumor <- run_cellchat(subset(crc, subset = group == "Tumor"))
+cellchat_merged <- mergeCellChat(
+  list(Control = cellchat_control, Tumor = cellchat_tumor),
+  add.names = c("Control", "Tumor")
+)
+saveRDS(cellchat_merged, "../../results/fig1/cellchat_merged.rds")
+saveRDS(crc, "../../results/fig1/GSE161277_seurat.rds", compress = FALSE)
+~~~
+
+~~~{r figure-panels}
+p_umap <- DimPlot(crc, reduction = "umap", group.by = "cell_type",
+                  split.by = "group", label = TRUE, repel = TRUE) + NoLegend()
+p_composition <- ggplot(composition, aes(group, fraction, fill = cell_type)) +
+  stat_summary(geom = "bar", fun = mean, position = "stack") +
+  scale_y_continuous(labels = scales::percent) +
+  labs(x = NULL, y = "Cell proportion", fill = "Cell type") +
+  theme_classic()
+p_volcano <- ggplot(
+  cd8_deg,
+  aes(avg_log2FC, -log10(pmax(p_val_adj, 1e-300)), color = significance)
+) +
+  geom_point(size = 0.8, alpha = 0.7) +
+  scale_color_manual(values = c("Down" = "#2878B5", "Not significant" = "grey75", "Up" = "#D73027")) +
+  geom_vline(xintercept = c(-0.585, 0.585), linetype = 2) +
+  geom_hline(yintercept = -log10(0.05), linetype = 2) +
+  labs(x = "log2 fold change", y = "-log10 adjusted P", color = NULL) +
+  theme_classic()
+
+pdf("../../results/fig1/fig1_panels.pdf", width = 12, height = 8)
+print(p_umap)
+print(p_composition)
+print(p_volcano)
+compareInteractions(cellchat_merged, show.legend = FALSE, group = c(1, 2))
+netVisual_diffInteraction(cellchat_merged, weight.scale = TRUE)
+dev.off()
+~~~
