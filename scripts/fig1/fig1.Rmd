@@ -10,7 +10,7 @@ output:
 
 Final cell annotations, UMAP coordinates, the CD8 DEG filtering version, and the Figure 1C/D/E plotting workflow require confirmation.
 
-The `data/fig1/` folder contains the available result tables and supporting inputs for this figure. Additional upstream inputs are required for some steps. End-to-end execution has not been validated for this release.
+The `fig1/` folder contains the available result tables and supporting inputs for this figure. Additional upstream inputs are required for some steps. End-to-end execution has not been validated for this release.
 
 ~~~{r setup}
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
@@ -23,12 +23,12 @@ library(ggplot2)
 library(patchwork)
 library(CellChat)
 dir.create("../../results/fig1", recursive = TRUE, showWarnings = FALSE)
-sample_table <- read.delim("../../data/fig1/GSE161277_samples.tsv")
+sample_table <- read.delim("../../fig1/GSE161277_samples.tsv")
 ~~~
 
 ~~~{r seurat-qc}
 objects <- lapply(seq_len(nrow(sample_table)), function(i) {
-  sample_dir <- file.path("../../data/fig1/input_data/GSE161277_10x", sample_table$sample[i])
+  sample_dir <- file.path("../../fig1/input_data/GSE161277_10x", sample_table$sample[i])
   counts <- Read10X(sample_dir)
   object <- CreateSeuratObject(counts, project = sample_table$sample[i], min.cells = 3, min.features = 100)
   object$sample <- sample_table$sample[i]

@@ -10,7 +10,7 @@ output:
 
 The 72-gene intersection must be reconciled with the final CD8 DEG filtering version. The Figure 3C circular plot implementation is pending.
 
-The `data/fig3/` folder contains the available result tables and supporting inputs for this figure. Additional upstream inputs are required for some steps. End-to-end execution has not been validated for this release.
+The `fig3/` folder contains the available result tables and supporting inputs for this figure. Additional upstream inputs are required for some steps. End-to-end execution has not been validated for this release.
 
 ~~~{r setup}
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
@@ -25,7 +25,7 @@ library(STRINGdb)
 library(igraph)
 library(ggraph)
 dir.create("../../results/fig3", recursive = TRUE, showWarnings = FALSE)
-dir.create("../../data/fig3/STRING", recursive = TRUE, showWarnings = FALSE)
+dir.create("../../fig3/STRING", recursive = TRUE, showWarnings = FALSE)
 ~~~
 
 ~~~{r candidate-intersection}
@@ -61,7 +61,7 @@ string_db <- STRINGdb$new(
   version = "12.0",
   species = 9606,
   score_threshold = 700,
-  input_directory = "../../data/fig3/STRING"
+  input_directory = "../../fig3/STRING"
 )
 mapped <- string_db$map(data.frame(gene = candidate_genes), "gene", removeUnmappedRows = TRUE)
 interactions <- string_db$get_interactions(mapped$STRING_id)

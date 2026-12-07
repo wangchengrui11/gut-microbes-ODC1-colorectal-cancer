@@ -1,0 +1,239 @@
+"id.exposure","id.outcome","outcome","exposure","method","Q","Q_df","Q_pval"
+"01mRV1","bbj-a-76","Colorectal Cancer","Eubacteriumbrachygroup","MR Egger",7.67819117151709,7,0.361823905837384
+"01mRV1","bbj-a-76","Colorectal Cancer","Eubacteriumbrachygroup","Inverse variance weighted",7.89248739731137,8,0.444042240423678
+"13BWEK","bbj-a-76","Colorectal Cancer","Lactobacillus","MR Egger",12.4380990323645,7,0.087041362093462
+"13BWEK","bbj-a-76","Colorectal Cancer","Lactobacillus","Inverse variance weighted",12.7120301268449,8,0.122149349666684
+"1EBbmS","bbj-a-76","Colorectal Cancer","Haemophilus","MR Egger",10.0249824555328,8,0.263276851679621
+"1EBbmS","bbj-a-76","Colorectal Cancer","Haemophilus","Inverse variance weighted",11.6057364009889,9,0.236459218200908
+"1jvZPT","bbj-a-76","Colorectal Cancer","RuminococcaceaeUCG002","MR Egger",18.7682747219821,15,0.224427254734064
+"1jvZPT","bbj-a-76","Colorectal Cancer","RuminococcaceaeUCG002","Inverse variance weighted",18.8048974482464,16,0.278910316094451
+"1t4HRy","bbj-a-76","Colorectal Cancer","LachnospiraceaeND3007group","MR Egger",4.37811224512989,2,0.112022434180216
+"1t4HRy","bbj-a-76","Colorectal Cancer","LachnospiraceaeND3007group","Inverse variance weighted",7.9211822515679,3,0.0476690278938136
+"27G2qb","bbj-a-76","Colorectal Cancer","Eubacteriumventriosumgroup","MR Egger",6.87881852257534,11,0.808810373467725
+"27G2qb","bbj-a-76","Colorectal Cancer","Eubacteriumventriosumgroup","Inverse variance weighted",8.38359243717576,12,0.754481645900613
+"2cNLth","bbj-a-76","Colorectal Cancer","Oscillospira","MR Egger",5.03533935146236,4,0.283690640287555
+"2cNLth","bbj-a-76","Colorectal Cancer","Oscillospira","Inverse variance weighted",5.1127058930402,5,0.402280953423795
+"2rZ6R2","bbj-a-76","Colorectal Cancer","Ruminococcus2","MR Egger",7.30180885563264,10,0.696678099472553
+"2rZ6R2","bbj-a-76","Colorectal Cancer","Ruminococcus2","Inverse variance weighted",7.30196539978979,11,0.774129083369545
+"2uDnUm","bbj-a-76","Colorectal Cancer","Terrisporobacter","MR Egger",0.719438453980134,2,0.697872242255762
+"2uDnUm","bbj-a-76","Colorectal Cancer","Terrisporobacter","Inverse variance weighted",1.25856447155541,3,0.738995062731038
+"3oHTIB","bbj-a-76","Colorectal Cancer","Eubacteriumfissicatenagroup","MR Egger",3.25834853683598,6,0.775792326141692
+"3oHTIB","bbj-a-76","Colorectal Cancer","Eubacteriumfissicatenagroup","Inverse variance weighted",4.30935429993805,7,0.743535705212528
+"4jJMrO","bbj-a-76","Colorectal Cancer","Lachnospira","MR Egger",5.07344847378274,3,0.16649721703898
+"4jJMrO","bbj-a-76","Colorectal Cancer","Lachnospira","Inverse variance weighted",5.96818120771821,4,0.201537155014336
+"4r0slR","bbj-a-76","Colorectal Cancer","Lactococcus","MR Egger",9.39567080092549,9,0.401580362676385
+"4r0slR","bbj-a-76","Colorectal Cancer","Lactococcus","Inverse variance weighted",9.5855321545041,10,0.477576328285207
+"58J0WB","bbj-a-76","Colorectal Cancer","Alistipes","MR Egger",9.03183923263587,12,0.700208558561159
+"58J0WB","bbj-a-76","Colorectal Cancer","Alistipes","Inverse variance weighted",9.07686190129446,13,0.767114027329109
+"5BAJ7x","bbj-a-76","Colorectal Cancer","RuminococcaceaeUCG005","MR Egger",13.2138429795449,10,0.211960199676214
+"5BAJ7x","bbj-a-76","Colorectal Cancer","RuminococcaceaeUCG005","Inverse variance weighted",16.2156165150722,11,0.133313080407884
+"5WQJPO","bbj-a-76","Colorectal Cancer","Ruminiclostridium5","MR Egger",17.7156223677544,12,0.124601979628406
+"5WQJPO","bbj-a-76","Colorectal Cancer","Ruminiclostridium5","Inverse variance weighted",19.4173546035988,13,0.110721044614019
+"5y32nq","bbj-a-76","Colorectal Cancer","LachnospiraceaeNC2004group","MR Egger",7.89608600280079,6,0.245815620247639
+"5y32nq","bbj-a-76","Colorectal Cancer","LachnospiraceaeNC2004group","Inverse variance weighted",8.70717099962482,7,0.274369213519824
+"6AFMe0","bbj-a-76","Colorectal Cancer","Butyrivibrio","MR Egger",11.9871538896208,12,0.446711884092329
+"6AFMe0","bbj-a-76","Colorectal Cancer","Butyrivibrio","Inverse variance weighted",12.0547642648539,13,0.523158373450483
+"7o2LCy","bbj-a-76","Colorectal Cancer","Prevotella9","MR Egger",18.6598118354752,13,0.134034802472025
+"7o2LCy","bbj-a-76","Colorectal Cancer","Prevotella9","Inverse variance weighted",18.6603376849531,14,0.178338126027326
+"85RifR","bbj-a-76","Colorectal Cancer","Coprococcus2","MR Egger",8.71746516510712,7,0.273582369860524
+"85RifR","bbj-a-76","Colorectal Cancer","Coprococcus2","Inverse variance weighted",10.6964746725552,8,0.219497442781219
+"9ky4Bg","bbj-a-76","Colorectal Cancer","Eubacteriumruminantiumgroup","MR Egger",12.5332242363865,15,0.638301946152387
+"9ky4Bg","bbj-a-76","Colorectal Cancer","Eubacteriumruminantiumgroup","Inverse variance weighted",12.6281717971915,16,0.699725271870127
+"9NcWmi","bbj-a-76","Colorectal Cancer","Victivallis","MR Egger",11.3944372528055,8,0.180335509591752
+"9NcWmi","bbj-a-76","Colorectal Cancer","Victivallis","Inverse variance weighted",14.3701999237464,9,0.109752455122192
+"ADUafZ","bbj-a-76","Colorectal Cancer","Ruminiclostridium9","MR Egger",21.9714365220876,10,0.0152507765635978
+"ADUafZ","bbj-a-76","Colorectal Cancer","Ruminiclostridium9","Inverse variance weighted",22.1296996344734,11,0.0233874773561208
+"Ai5KgM","bbj-a-76","Colorectal Cancer","Olsenella","MR Egger",2.12143216016204,7,0.95281453679348
+"Ai5KgM","bbj-a-76","Colorectal Cancer","Olsenella","Inverse variance weighted",2.71758736821373,8,0.950812177667903
+"alD11O","bbj-a-76","Colorectal Cancer","Erysipelatoclostridium","MR Egger",18.0469838547144,13,0.155743647660273
+"alD11O","bbj-a-76","Colorectal Cancer","Erysipelatoclostridium","Inverse variance weighted",25.3681377290086,14,0.0311022838916422
+"AlT0Wv","bbj-a-76","Colorectal Cancer","Ruminococcusgauvreauiigroup","MR Egger",9.57920178925305,9,0.385611742843859
+"AlT0Wv","bbj-a-76","Colorectal Cancer","Ruminococcusgauvreauiigroup","Inverse variance weighted",9.5911707107345,10,0.477062641504669
+"ar2gW7","bbj-a-76","Colorectal Cancer","Catenibacterium","MR Egger",1.56715696485006,3,0.666859469135556
+"ar2gW7","bbj-a-76","Colorectal Cancer","Catenibacterium","Inverse variance weighted",1.79761641470403,4,0.772918416565163
+"B9luQr","bbj-a-76","Colorectal Cancer","Blautia","MR Egger",16.7604451627793,7,0.019007922197641
+"B9luQr","bbj-a-76","Colorectal Cancer","Blautia","Inverse variance weighted",16.7611378483024,8,0.0326946999061958
+"c0pdii","bbj-a-76","Colorectal Cancer","Allisonella","MR Egger",8.00459194540215,7,0.33218916313308
+"c0pdii","bbj-a-76","Colorectal Cancer","Allisonella","Inverse variance weighted",8.98251919611517,8,0.343772765450982
+"CgTbLq","bbj-a-76","Colorectal Cancer","Eubacteriumhalliigroup","MR Egger",15.1268037013049,11,0.176765092614731
+"CgTbLq","bbj-a-76","Colorectal Cancer","Eubacteriumhalliigroup","Inverse variance weighted",16.2759023387011,12,0.178923513960479
+"CNlBfn","bbj-a-76","Colorectal Cancer","Subdoligranulum","MR Egger",6.11759378099337,10,0.805288613547444
+"CNlBfn","bbj-a-76","Colorectal Cancer","Subdoligranulum","Inverse variance weighted",6.17660001971578,11,0.861324781876375
+"cPBhnd","bbj-a-76","Colorectal Cancer","Anaerofilum","MR Egger",8.57573414653777,8,0.379339415830619
+"cPBhnd","bbj-a-76","Colorectal Cancer","Anaerofilum","Inverse variance weighted",9.27182454257678,9,0.412570306823649
+"CVCKRr","bbj-a-76","Colorectal Cancer","Alloprevotella","MR Egger",13.3590057869666,5,0.0202370028639554
+"CVCKRr","bbj-a-76","Colorectal Cancer","Alloprevotella","Inverse variance weighted",13.3658915170821,6,0.0375798394361277
+"DVpMwN","bbj-a-76","Colorectal Cancer","FamilyXIIIUCG001","MR Egger",1.38224286027505,5,0.926245813681622
+"DVpMwN","bbj-a-76","Colorectal Cancer","FamilyXIIIUCG001","Inverse variance weighted",2.78231946595771,6,0.835630051130568
+"Ecqqj1","bbj-a-76","Colorectal Cancer","Roseburia","MR Egger",4.93050092128234,10,0.895771966255068
+"Ecqqj1","bbj-a-76","Colorectal Cancer","Roseburia","Inverse variance weighted",6.1740768838625,11,0.861500345534006
+"eDVLT4","bbj-a-76","Colorectal Cancer","Collinsella","MR Egger",13.1706461540418,8,0.106111536796348
+"eDVLT4","bbj-a-76","Colorectal Cancer","Collinsella","Inverse variance weighted",13.2845347016111,9,0.15014835025268
+"ekgOU5","bbj-a-76","Colorectal Cancer","Methanobrevibacter","MR Egger",2.14731960786772,6,0.905663093866552
+"ekgOU5","bbj-a-76","Colorectal Cancer","Methanobrevibacter","Inverse variance weighted",2.87348344716409,7,0.896454116282654
+"EQgEpZ","bbj-a-76","Colorectal Cancer","Sellimonas","MR Egger",4.69006557444182,7,0.697725685124699
+"EQgEpZ","bbj-a-76","Colorectal Cancer","Sellimonas","Inverse variance weighted",6.24261689480696,8,0.62007548995838
+"EZLFdo","bbj-a-76","Colorectal Cancer","Oxalobacter","MR Egger",8.20588212479062,7,0.31479014133426
+"EZLFdo","bbj-a-76","Colorectal Cancer","Oxalobacter","Inverse variance weighted",8.72356600742159,8,0.366149616283349
+"FPM3e8","bbj-a-76","Colorectal Cancer","Sutterella","MR Egger",9.13643506567894,7,0.243008476804636
+"FPM3e8","bbj-a-76","Colorectal Cancer","Sutterella","Inverse variance weighted",13.3823042962476,8,0.0993552321171985
+"fTSEOO","bbj-a-76","Colorectal Cancer","RuminococcaceaeUCG010","MR Egger",1.54268739445719,5,0.90809175257527
+"fTSEOO","bbj-a-76","Colorectal Cancer","RuminococcaceaeUCG010","Inverse variance weighted",1.63245789352076,6,0.950215608786019
+"fWahAV","bbj-a-76","Colorectal Cancer","LachnospiraceaeNK4A136group","MR Egger",6.38201131468536,11,0.846698979913108
+"fWahAV","bbj-a-76","Colorectal Cancer","LachnospiraceaeNK4A136group","Inverse variance weighted",7.12811872810746,12,0.849032014405271
+"fwJbry","bbj-a-76","Colorectal Cancer","Gordonibacter","MR Egger",5.94215533503836,9,0.745693399453689
+"fwJbry","bbj-a-76","Colorectal Cancer","Gordonibacter","Inverse variance weighted",6.91318161567114,10,0.733614939206818
+"gqvh0A","bbj-a-76","Colorectal Cancer","RuminococcaceaeUCG014","MR Egger",9.2930376430086,12,0.67771824643404
+"gqvh0A","bbj-a-76","Colorectal Cancer","RuminococcaceaeUCG014","Inverse variance weighted",12.3661237786,13,0.497874355538814
+"H3NvIH","bbj-a-76","Colorectal Cancer","Senegalimassilia","MR Egger",9.90029364467125,5,0.0781101820941328
+"H3NvIH","bbj-a-76","Colorectal Cancer","Senegalimassilia","Inverse variance weighted",11.3825696768397,6,0.0772482339599962
+"hB5c0v","bbj-a-76","Colorectal Cancer","Bifidobacterium","MR Egger",13.3488564183424,11,0.271137039894278
+"hB5c0v","bbj-a-76","Colorectal Cancer","Bifidobacterium","Inverse variance weighted",14.4764835383506,12,0.271320737422945
+"HLYKB0","bbj-a-76","Colorectal Cancer","Bacteroides","MR Egger",14.5382996089163,8,0.0687696051043842
+"HLYKB0","bbj-a-76","Colorectal Cancer","Bacteroides","Inverse variance weighted",15.161164561103,9,0.0866031294058784
+"HMkehi","bbj-a-76","Colorectal Cancer","Eubacteriumoxidoreducensgroup","MR Egger",3.00482735697914,2,0.222592245118625
+"HMkehi","bbj-a-76","Colorectal Cancer","Eubacteriumoxidoreducensgroup","Inverse variance weighted",3.02798392043728,3,0.387330697785262
+"HNXdVP","bbj-a-76","Colorectal Cancer","Butyricimonas","MR Egger",9.49050708336071,13,0.734971648151473
+"HNXdVP","bbj-a-76","Colorectal Cancer","Butyricimonas","Inverse variance weighted",10.3670455780394,14,0.734886127919247
+"hOc6bI","bbj-a-76","Colorectal Cancer","LachnospiraceaeUCG008","MR Egger",10.0212781827024,8,0.263535641251626
+"hOc6bI","bbj-a-76","Colorectal Cancer","LachnospiraceaeUCG008","Inverse variance weighted",10.7129656802354,9,0.295897902561808
+"hYhscF","bbj-a-76","Colorectal Cancer","Odoribacter","MR Egger",1.63114113756626,5,0.897458040332289
+"hYhscF","bbj-a-76","Colorectal Cancer","Odoribacter","Inverse variance weighted",1.87978190858337,6,0.930416196140311
+"I2oilX","bbj-a-76","Colorectal Cancer","Streptococcus","MR Egger",11.56122500948,10,0.315494342976187
+"I2oilX","bbj-a-76","Colorectal Cancer","Streptococcus","Inverse variance weighted",12.302795933759,11,0.341318749294161
+"IbZfTq","bbj-a-76","Colorectal Cancer","Dorea","MR Egger",7.57610970437116,7,0.371450093109988
+"IbZfTq","bbj-a-76","Colorectal Cancer","Dorea","Inverse variance weighted",8.44151997950037,8,0.3915707625789
+"ieA7r1","bbj-a-76","Colorectal Cancer","Holdemania","MR Egger",9.89620935606103,13,0.702398879724379
+"ieA7r1","bbj-a-76","Colorectal Cancer","Holdemania","Inverse variance weighted",11.0789547965132,14,0.679822574150566
+"IxdvzM","bbj-a-76","Colorectal Cancer","Marvinbryantia","MR Egger",14.0790772481381,5,0.0151148331215841
+"IxdvzM","bbj-a-76","Colorectal Cancer","Marvinbryantia","Inverse variance weighted",14.64971229226,6,0.0231633130714707
+"jETJPm","bbj-a-76","Colorectal Cancer","RuminococcaceaeUCG011","MR Egger",5.94726732411211,5,0.311383907798032
+"jETJPm","bbj-a-76","Colorectal Cancer","RuminococcaceaeUCG011","Inverse variance weighted",9.56815030410725,6,0.144056029681636
+"jr2jbg","bbj-a-76","Colorectal Cancer","Escherichia.Shigella","MR Egger",8.64179054987502,10,0.566402387090924
+"jr2jbg","bbj-a-76","Colorectal Cancer","Escherichia.Shigella","Inverse variance weighted",9.07180669792185,11,0.615264236927119
+"JWI7RI","bbj-a-76","Colorectal Cancer","Peptococcus","MR Egger",6.22824948921163,7,0.513365157694858
+"JWI7RI","bbj-a-76","Colorectal Cancer","Peptococcus","Inverse variance weighted",6.51279257582969,8,0.589989036949157
+"JZvONz","bbj-a-76","Colorectal Cancer","Turicibacter","MR Egger",8.35317191827637,9,0.498983746616052
+"JZvONz","bbj-a-76","Colorectal Cancer","Turicibacter","Inverse variance weighted",9.04258119098683,10,0.528067295271075
+"k2jVG0","bbj-a-76","Colorectal Cancer","Intestinimonas","MR Egger",26.9469404240626,14,0.0195616771036469
+"k2jVG0","bbj-a-76","Colorectal Cancer","Intestinimonas","Inverse variance weighted",30.4416226433453,15,0.0104249886059553
+"kDpQkf","bbj-a-76","Colorectal Cancer","RuminococcaceaeUCG004","MR Egger",5.50848686071515,9,0.787923223705134
+"kDpQkf","bbj-a-76","Colorectal Cancer","RuminococcaceaeUCG004","Inverse variance weighted",7.42836862502025,10,0.684479306620046
+"kuGrR9","bbj-a-76","Colorectal Cancer","Eubacteriumxylanophilumgroup","MR Egger",6.84871338022235,5,0.232137024505969
+"kuGrR9","bbj-a-76","Colorectal Cancer","Eubacteriumxylanophilumgroup","Inverse variance weighted",9.26701525860991,6,0.159108813303145
+"LAQR99","bbj-a-76","Colorectal Cancer","Enterorhabdus","MR Egger",2.58459892684822,5,0.763703867826916
+"LAQR99","bbj-a-76","Colorectal Cancer","Enterorhabdus","Inverse variance weighted",4.92609148331401,6,0.553326877695679
+"lkCyUA","bbj-a-76","Colorectal Cancer","LachnospiraceaeFCS020group","MR Egger",12.0696920659654,10,0.280419355017212
+"lkCyUA","bbj-a-76","Colorectal Cancer","LachnospiraceaeFCS020group","Inverse variance weighted",12.2174703067136,11,0.347520729641656
+"LZfMPM","bbj-a-76","Colorectal Cancer","ErysipelotrichaceaeUCG003","MR Egger",10.0499163372071,11,0.525902810102054
+"LZfMPM","bbj-a-76","Colorectal Cancer","ErysipelotrichaceaeUCG003","Inverse variance weighted",10.3507522245603,12,0.585218848843038
+"mjQskb","bbj-a-76","Colorectal Cancer","Coprobacter","MR Egger",6.29768998378737,11,0.852781471459482
+"mjQskb","bbj-a-76","Colorectal Cancer","Coprobacter","Inverse variance weighted",7.12897744883441,12,0.848973730104097
+"MkrAnV","bbj-a-76","Colorectal Cancer","Phascolarctobacterium","MR Egger",5.35711861551128,8,0.71881337995544
+"MkrAnV","bbj-a-76","Colorectal Cancer","Phascolarctobacterium","Inverse variance weighted",7.33258641094282,9,0.602535080613749
+"N71g9J","bbj-a-76","Colorectal Cancer","Anaerostipes","MR Egger",5.4999432078083,8,0.70304628656077
+"N71g9J","bbj-a-76","Colorectal Cancer","Anaerostipes","Inverse variance weighted",5.56143481585435,9,0.782881668692108
+"OK5f8f","bbj-a-76","Colorectal Cancer","LachnospiraceaeUCG001","MR Egger",4.14701990190772,10,0.940470993899294
+"OK5f8f","bbj-a-76","Colorectal Cancer","LachnospiraceaeUCG001","Inverse variance weighted",4.16000425546569,11,0.965000439294177
+"oLAn9q","bbj-a-76","Colorectal Cancer","Barnesiella","MR Egger",25.4610483070176,10,0.00453682717936315
+"oLAn9q","bbj-a-76","Colorectal Cancer","Barnesiella","Inverse variance weighted",25.5815873852007,11,0.00748667285342488
+"onFTnc","bbj-a-76","Colorectal Cancer","Lachnoclostridium","MR Egger",9.26712940386559,9,0.412990279599567
+"onFTnc","bbj-a-76","Colorectal Cancer","Lachnoclostridium","Inverse variance weighted",9.68981548507924,10,0.468115236950404
+"oRh75T","bbj-a-76","Colorectal Cancer","Dialister","MR Egger",7.31336769739407,9,0.604528906550699
+"oRh75T","bbj-a-76","Colorectal Cancer","Dialister","Inverse variance weighted",7.34264880542461,10,0.692748998473682
+"Pj4fO2","bbj-a-76","Colorectal Cancer","Eubacteriumcoprostanoligenesgroup","MR Egger",12.8023717978013,10,0.234932320658651
+"Pj4fO2","bbj-a-76","Colorectal Cancer","Eubacteriumcoprostanoligenesgroup","Inverse variance weighted",12.8434284125274,11,0.30368196819171
+"pJdF7X","bbj-a-76","Colorectal Cancer","Clostridiumsensustricto1","MR Egger",2.50974523260672,3,0.473532475771959
+"pJdF7X","bbj-a-76","Colorectal Cancer","Clostridiumsensustricto1","Inverse variance weighted",7.52155999646813,4,0.110762337330853
+"PkuGSk","bbj-a-76","Colorectal Cancer","Ruminococcustorquesgroup","MR Egger",12.9179539402097,10,0.228295359211625
+"PkuGSk","bbj-a-76","Colorectal Cancer","Ruminococcustorquesgroup","Inverse variance weighted",14.0654414177334,11,0.229393468676766
+"PMV6aa","bbj-a-76","Colorectal Cancer","Holdemanella","MR Egger",13.6153713351682,10,0.191269468125903
+"PMV6aa","bbj-a-76","Colorectal Cancer","Holdemanella","Inverse variance weighted",15.8855019927947,11,0.145435090979702
+"PZLgHE","bbj-a-76","Colorectal Cancer","Eisenbergiella","MR Egger",16.5973098872469,10,0.0837630701693495
+"PZLgHE","bbj-a-76","Colorectal Cancer","Eisenbergiella","Inverse variance weighted",16.5986621637301,11,0.120320287302023
+"QDBP5U","bbj-a-76","Colorectal Cancer","Desulfovibrio","MR Egger",13.9493519750756,6,0.0302070758246586
+"QDBP5U","bbj-a-76","Colorectal Cancer","Desulfovibrio","Inverse variance weighted",15.8681295058529,7,0.0263488372007797
+"QJkyKb","bbj-a-76","Colorectal Cancer","Hungatella","MR Egger",4.03164170217205,3,0.258067606289525
+"QJkyKb","bbj-a-76","Colorectal Cancer","Hungatella","Inverse variance weighted",5.93276645547476,4,0.204225894042007
+"qxer6D","bbj-a-76","Colorectal Cancer","Coprococcus3","MR Egger",2.79005183788466,6,0.834698514148576
+"qxer6D","bbj-a-76","Colorectal Cancer","Coprococcus3","Inverse variance weighted",4.5891850721233,7,0.709952979561333
+"qxrX68","bbj-a-76","Colorectal Cancer","CandidatusSoleaferrea","MR Egger",24.6639836437336,11,0.0102065766182645
+"qxrX68","bbj-a-76","Colorectal Cancer","CandidatusSoleaferrea","Inverse variance weighted",26.0334768013172,12,0.0106174275441379
+"rw4NC2","bbj-a-76","Colorectal Cancer","DefluviitaleaceaeUCG011","MR Egger",6.14759266932991,5,0.292121323464458
+"rw4NC2","bbj-a-76","Colorectal Cancer","DefluviitaleaceaeUCG011","Inverse variance weighted",6.27613504379313,6,0.392978808596416
+"Rx0t0s","bbj-a-76","Colorectal Cancer","Tyzzerella3","MR Egger",10.1577517600595,8,0.254127977621975
+"Rx0t0s","bbj-a-76","Colorectal Cancer","Tyzzerella3","Inverse variance weighted",11.0554217521835,9,0.271929186722145
+"rzpggz","bbj-a-76","Colorectal Cancer","Parasutterella","MR Egger",5.72086156176233,12,0.929494269011371
+"rzpggz","bbj-a-76","Colorectal Cancer","Parasutterella","Inverse variance weighted",5.85600640660653,13,0.95123672478189
+"S45YUr","bbj-a-76","Colorectal Cancer","Ruminococcus1","MR Egger",12.2755813278885,9,0.198215440409144
+"S45YUr","bbj-a-76","Colorectal Cancer","Ruminococcus1","Inverse variance weighted",12.775233648278,10,0.236511696454739
+"s8X328","bbj-a-76","Colorectal Cancer","RuminococcaceaeUCG009","MR Egger",9.957467498677,10,0.444232719725786
+"s8X328","bbj-a-76","Colorectal Cancer","RuminococcaceaeUCG009","Inverse variance weighted",10.4240585344587,11,0.49269374858095
+"s9tohI","bbj-a-76","Colorectal Cancer","Ruminiclostridium6","MR Egger",6.28436849360451,10,0.790832787524857
+"s9tohI","bbj-a-76","Colorectal Cancer","Ruminiclostridium6","Inverse variance weighted",8.65577019381245,11,0.653632355413807
+"TcFSZN","bbj-a-76","Colorectal Cancer","Anaerotruncus","MR Egger",6.26879248859464,10,0.792197511336996
+"TcFSZN","bbj-a-76","Colorectal Cancer","Anaerotruncus","Inverse variance weighted",6.27748615638238,11,0.85422278137374
+"tt56Rn","bbj-a-76","Colorectal Cancer","Butyricicoccus","MR Egger",10.3025752293193,6,0.112474706952175
+"tt56Rn","bbj-a-76","Colorectal Cancer","Butyricicoccus","Inverse variance weighted",12.5604764487216,7,0.0835694601085404
+"UbPJxb","bbj-a-76","Colorectal Cancer","Eubacteriumrectalegroup","MR Egger",4.59862708995133,7,0.708810667704789
+"UbPJxb","bbj-a-76","Colorectal Cancer","Eubacteriumrectalegroup","Inverse variance weighted",5.5821493970883,8,0.693922524182075
+"Uck6wZ","bbj-a-76","Colorectal Cancer","RuminococcaceaeNK4A214group","MR Egger",6.46389304639373,10,0.774900663762658
+"Uck6wZ","bbj-a-76","Colorectal Cancer","RuminococcaceaeNK4A214group","Inverse variance weighted",6.61664278515247,11,0.82922498934067
+"Udawe3","bbj-a-76","Colorectal Cancer","Bilophila","MR Egger",16.4664861297834,10,0.0870347915817059
+"Udawe3","bbj-a-76","Colorectal Cancer","Bilophila","Inverse variance weighted",19.4400807254246,11,0.0536370753666809
+"uMj4zQ","bbj-a-76","Colorectal Cancer","LachnospiraceaeUCG010","MR Egger",15.4996360982173,8,0.0501281351829392
+"uMj4zQ","bbj-a-76","Colorectal Cancer","LachnospiraceaeUCG010","Inverse variance weighted",15.5203665335301,9,0.0775986839449084
+"uqtUx7","bbj-a-76","Colorectal Cancer","ChristensenellaceaeR.7group","MR Egger",13.9399602536747,7,0.0522595808358092
+"uqtUx7","bbj-a-76","Colorectal Cancer","ChristensenellaceaeR.7group","Inverse variance weighted",14.4144617646207,8,0.0715819969098329
+"URuq8g","bbj-a-76","Colorectal Cancer","Clostridiuminnocuumgroup","MR Egger",5.50712708859666,7,0.598324348236589
+"URuq8g","bbj-a-76","Colorectal Cancer","Clostridiuminnocuumgroup","Inverse variance weighted",8.09717109375075,8,0.424036220533499
+"uw5VZo","bbj-a-76","Colorectal Cancer","Fusicatenibacter","MR Egger",21.4544981732092,13,0.0644120348067881
+"uw5VZo","bbj-a-76","Colorectal Cancer","Fusicatenibacter","Inverse variance weighted",22.5325731400728,14,0.0683135605683367
+"vCBl0j","bbj-a-76","Colorectal Cancer","LachnospiraceaeUCG004","MR Egger",11.1750165355206,9,0.263903014515308
+"vCBl0j","bbj-a-76","Colorectal Cancer","LachnospiraceaeUCG004","Inverse variance weighted",11.8825872982077,10,0.292991377356042
+"VjPM1T","bbj-a-76","Colorectal Cancer","Veillonella","MR Egger",15.8596931201292,8,0.0444329310664305
+"VjPM1T","bbj-a-76","Colorectal Cancer","Veillonella","Inverse variance weighted",16.1488565133411,9,0.0638373978214416
+"VsdsjX","bbj-a-76","Colorectal Cancer","Akkermansia","MR Egger",2.15118205004509,7,0.951000823611642
+"VsdsjX","bbj-a-76","Colorectal Cancer","Akkermansia","Inverse variance weighted",2.5081307800494,8,0.961350715082458
+"VSN8nq","bbj-a-76","Colorectal Cancer","Prevotella7","MR Egger",6.29012611583353,9,0.71056664306458
+"VSN8nq","bbj-a-76","Colorectal Cancer","Prevotella7","Inverse variance weighted",8.51716379139662,10,0.578454650689148
+"W4SNCT","bbj-a-76","Colorectal Cancer","RuminococcaceaeUCG003","MR Egger",7.22003285305973,8,0.513089711302507
+"W4SNCT","bbj-a-76","Colorectal Cancer","RuminococcaceaeUCG003","Inverse variance weighted",11.6526776343396,9,0.233605238050957
+"WdR6ch","bbj-a-76","Colorectal Cancer","Eubacteriumeligensgroup","MR Egger",3.38965356219959,4,0.494853829985798
+"WdR6ch","bbj-a-76","Colorectal Cancer","Eubacteriumeligensgroup","Inverse variance weighted",4.28330085685228,5,0.509389285946037
+"weQQtE","bbj-a-76","Colorectal Cancer","Flavonifractor","MR Egger",2.14700574100777,3,0.542461867641058
+"weQQtE","bbj-a-76","Colorectal Cancer","Flavonifractor","Inverse variance weighted",2.19730738611852,4,0.699522267126575
+"wND7lO","bbj-a-76","Colorectal Cancer","Slackia","MR Egger",13.3480603760119,5,0.0203264842299381
+"wND7lO","bbj-a-76","Colorectal Cancer","Slackia","Inverse variance weighted",14.6870930305844,6,0.022835147149228
+"x7AH37","bbj-a-76","Colorectal Cancer","FamilyXIIIAD3011group","MR Egger",12.2226647941635,12,0.427966981941124
+"x7AH37","bbj-a-76","Colorectal Cancer","FamilyXIIIAD3011group","Inverse variance weighted",12.2995884969457,13,0.503243924023718
+"xaem9O","bbj-a-76","Colorectal Cancer","Faecalibacterium","MR Egger",7.37387977366,6,0.287649944497466
+"xaem9O","bbj-a-76","Colorectal Cancer","Faecalibacterium","Inverse variance weighted",7.7532197486315,7,0.354857009594465
+"XhwQzI","bbj-a-76","Colorectal Cancer","Actinomyces","MR Egger",7.52009169117395,5,0.184743114001135
+"XhwQzI","bbj-a-76","Colorectal Cancer","Actinomyces","Inverse variance weighted",8.48625273950713,6,0.204598190427994
+"XrIYr7","bbj-a-76","Colorectal Cancer","Adlercreutzia","MR Egger",5.1372051398684,7,0.643223687057414
+"XrIYr7","bbj-a-76","Colorectal Cancer","Adlercreutzia","Inverse variance weighted",5.42547930705336,8,0.711281536118835
+"XrPldH","bbj-a-76","Colorectal Cancer","Ruminococcusgnavusgroup","MR Egger",14.4962694487529,8,0.0697127099854054
+"XrPldH","bbj-a-76","Colorectal Cancer","Ruminococcusgnavusgroup","Inverse variance weighted",14.5282104381481,9,0.104737373409883
+"XZF0Br","bbj-a-76","Colorectal Cancer","Howardella","MR Egger",5.83332939879879,9,0.756476588929413
+"XZF0Br","bbj-a-76","Colorectal Cancer","Howardella","Inverse variance weighted",5.980822014327,10,0.816871912719746
+"yKJNFr","bbj-a-76","Colorectal Cancer","Eggerthella","MR Egger",5.48434916755212,8,0.704773352280245
+"yKJNFr","bbj-a-76","Colorectal Cancer","Eggerthella","Inverse variance weighted",5.55329147102504,9,0.783659343660985
+"ysdnb1","bbj-a-76","Colorectal Cancer","Eubacteriumnodatumgroup","MR Egger",18.169971462873,9,0.0332520008053262
+"ysdnb1","bbj-a-76","Colorectal Cancer","Eubacteriumnodatumgroup","Inverse variance weighted",18.859897384902,10,0.0420787092400264
+"yUVWuq","bbj-a-76","Colorectal Cancer","Paraprevotella","MR Egger",13.9644745223266,9,0.12359456170724
+"yUVWuq","bbj-a-76","Colorectal Cancer","Paraprevotella","Inverse variance weighted",14.1617297347199,10,0.165741615692805
+"yvZTJh","bbj-a-76","Colorectal Cancer","Coprococcus1","MR Egger",14.831240242273,10,0.138336738854212
+"yvZTJh","bbj-a-76","Colorectal Cancer","Coprococcus1","Inverse variance weighted",15.6257137096248,11,0.155604676745282
+"ywwLHb","bbj-a-76","Colorectal Cancer","Romboutsia","MR Egger",16.6111463590037,8,0.0344227281333533
+"ywwLHb","bbj-a-76","Colorectal Cancer","Romboutsia","Inverse variance weighted",16.6125311940491,9,0.0551409313886737
+"ZJlwS9","bbj-a-76","Colorectal Cancer","RikenellaceaeRC9gutgroup","MR Egger",11.1808120478806,10,0.343605761055875
+"ZJlwS9","bbj-a-76","Colorectal Cancer","RikenellaceaeRC9gutgroup","Inverse variance weighted",14.8918584211496,11,0.187501432284195
+"zLwzSd","bbj-a-76","Colorectal Cancer","Oscillibacter","MR Egger",12.0234351783528,7,0.0997908190402564
+"zLwzSd","bbj-a-76","Colorectal Cancer","Oscillibacter","Inverse variance weighted",14.8316945743279,8,0.0625018655818533
+"ZpSl9u","bbj-a-76","Colorectal Cancer","RuminococcaceaeUCG013","MR Egger",7.30971246593675,10,0.695918297865288
+"ZpSl9u","bbj-a-76","Colorectal Cancer","RuminococcaceaeUCG013","Inverse variance weighted",8.4726772373577,11,0.670440181069325
+"zTkgYk","bbj-a-76","Colorectal Cancer","Parabacteroides","MR Egger",7.69499138513076,5,0.17386573866593
+"zTkgYk","bbj-a-76","Colorectal Cancer","Parabacteroides","Inverse variance weighted",7.69702224190293,6,0.261151062700084
+"ZwFFl0","bbj-a-76","Colorectal Cancer","Intestinibacter","MR Egger",8.70423228592601,10,0.560384150236736
+"ZwFFl0","bbj-a-76","Colorectal Cancer","Intestinibacter","Inverse variance weighted",10.2044771642787,11,0.51209359983747

@@ -10,7 +10,7 @@ output:
 
 The executed perturbation parameters, software version, and ridge-plot inputs require confirmation. The supplied Rmd parameters differ from the manuscript.
 
-The `data/fig7/` folder contains the available result tables and supporting inputs for this figure. Additional upstream inputs are required for some steps. End-to-end execution has not been validated for this release.
+The `fig7/` folder contains the available result tables and supporting inputs for this figure. Additional upstream inputs are required for some steps. End-to-end execution has not been validated for this release.
 
 ~~~{r setup}
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
