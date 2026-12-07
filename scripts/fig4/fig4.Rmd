@@ -10,7 +10,7 @@ output:
 
 The displayed target subset and layout for Figure 4B require confirmation. The outcome GWAS input for the MR analysis is pending.
 
-The `data/fig4/` folder contains the available result tables and supporting inputs for this figure. Additional upstream inputs are required for some steps. End-to-end execution has not been validated for this release.
+The `fig4/` folder contains the available result tables and supporting inputs for this figure. Additional upstream inputs are required for some steps. End-to-end execution has not been validated for this release.
 
 ~~~{r setup}
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
@@ -28,8 +28,8 @@ dir.create("../../results/fig4", recursive = TRUE, showWarnings = FALSE)
 ~~~
 
 ~~~{r mendelian-randomization}
-exposure <- read_csv("../../data/fig4/exposure.F.csv", show_col_types = FALSE)
-outcome <- read_csv("../../data/fig4/bbj-a-76_outcome.csv", show_col_types = FALSE)
+exposure <- read_csv("../../fig4/exposure.F.csv", show_col_types = FALSE)
+outcome <- read_csv("../../fig4/bbj-a-76_outcome.csv", show_col_types = FALSE)
 harmonised <- harmonise_data(exposure, outcome, action = 2)
 harmonised <- harmonised |>
   filter(mr_keep, is.na(F) | F >= 10)
@@ -74,7 +74,7 @@ write_csv(prioritised, "../../results/fig4/MR_prioritised_genera.csv")
 ~~~
 
 ~~~{r metabolite-target-integration}
-metabolite_targets <- read_csv("../../data/fig4/metabolite_target_edges.csv", show_col_types = FALSE) |>
+metabolite_targets <- read_csv("../../fig4/metabolite_target_edges.csv", show_col_types = FALSE) |>
   filter(!is.na(gene), nzchar(gene)) |>
   distinct()
 candidate_72 <- readLines("../../results/fig3/candidate_72_genes.txt")

@@ -11,7 +11,7 @@ out = repo_root / 'results' / 'fig6' / 'statistical_revision_rerun'
 out.mkdir(parents=True, exist_ok=True)
 genes = ['MMP7', 'ODC1', 'SAE1']
 # Author-supplied pairing labels are retained, not independently verified here.
-d = pd.read_csv(repo_root / 'data' / 'fig6' / 'sample_expression_pair_audit.tsv', sep='\t')
+d = pd.read_csv(repo_root / 'fig6' / 'sample_expression_pair_audit.tsv', sep='\t')
 assert set(['sample', 'cohort', 'group', 'pair'] + genes).issubset(d.columns)
 assert d.groupby(['cohort','pair','group']).size().eq(1).all()
 assert d.groupby(['cohort','pair']).size().eq(2).all()

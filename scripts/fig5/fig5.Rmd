@@ -10,7 +10,7 @@ output:
 
 The final SHAP model and per-sample SHAP values require confirmation. The supplied historical SHAP workflow and manuscript describe different models.
 
-The `data/fig5/` folder contains the available result tables and supporting inputs for this figure. Additional upstream inputs are required for some steps. End-to-end execution has not been validated for this release.
+The `fig5/` folder contains the available result tables and supporting inputs for this figure. Additional upstream inputs are required for some steps. End-to-end execution has not been validated for this release.
 
 ~~~{r setup}
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
@@ -45,7 +45,7 @@ infer_group <- function(pheno) {
 }
 
 prepare_validation <- function(gse_id) {
-  eset <- readRDS(file.path("../../data/fig2/input_data", paste0(gse_id, "_ExpressionSet.rds")))
+  eset <- readRDS(file.path("../../fig2/input_data", paste0(gse_id, "_ExpressionSet.rds")))
   expression <- exprs(eset)
   annotation <- fData(eset)
   symbol_column <- grep("gene.?symbol|symbol", colnames(annotation),

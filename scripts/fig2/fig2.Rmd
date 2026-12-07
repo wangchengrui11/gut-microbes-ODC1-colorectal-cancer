@@ -10,7 +10,7 @@ output:
 
 The final CIBERSORT sample selection and Figure 2D sample set require confirmation. Prepared ExpressionSet inputs are required for the analysis workflow.
 
-The `data/fig2/` folder contains the available result tables and supporting inputs for this figure. Additional upstream inputs are required for some steps. End-to-end execution has not been validated for this release.
+The `fig2/` folder contains the available result tables and supporting inputs for this figure. Additional upstream inputs are required for some steps. End-to-end execution has not been validated for this release.
 
 ~~~{r setup}
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
@@ -42,7 +42,7 @@ infer_group <- function(pheno) {
 }
 
 prepare_eset <- function(gse_id) {
-  eset <- readRDS(file.path("../../data/fig2/input_data", paste0(gse_id, "_ExpressionSet.rds")))
+  eset <- readRDS(file.path("../../fig2/input_data", paste0(gse_id, "_ExpressionSet.rds")))
   expression <- exprs(eset)
   annotation <- fData(eset)
   symbol_column <- grep("gene.?symbol|symbol", colnames(annotation),
@@ -145,7 +145,7 @@ mixture <- data.frame(rownames(expression_combat), expression_combat, check.name
 colnames(mixture)[1] <- "Gene symbol"
 write.table(mixture, mixture_file, sep = "\t", quote = FALSE, row.names = FALSE)
 cibersort <- CIBERSORT(
-  "../../data/fig2/LM22_ref.txt",
+  "../../fig2/LM22_ref.txt",
   mixture_file,
   perm = 1000,
   QN = TRUE
